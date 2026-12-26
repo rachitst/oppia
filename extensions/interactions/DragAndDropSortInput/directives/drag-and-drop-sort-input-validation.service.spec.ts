@@ -382,6 +382,34 @@ describe('DragAndDropSortInputValidationService', () => {
     ]);
   });
 
+  it('should catch an ordering identical to an earlier one-item-off rule', () => {
+    const identicalOrderingRule = Rule.createFromBackendDict(
+      {
+        rule_type: 'IsEqualToOrdering',
+        inputs: {
+          x: [['ca_0'], ['ca_3'], ['ca_2'], ['ca_1']],
+        },
+      },
+      'DragAndDropSortInput'
+    );
+    answerGroups[0].rules = [equalsListWithValuesRule, identicalOrderingRule];
+
+    var warnings = validatorService.getAllWarnings(
+      currentState,
+      customizationArgs,
+      answerGroups,
+      goodDefaultOutcome
+    );
+    expect(warnings).toEqual([
+      {
+        type: WARNING_TYPES.ERROR,
+        message:
+          'Learner answer 2 from Oppia response 1 will never be ' +
+          'matched because it is made redundant by answer 1 from response 1',
+      },
+    ]);
+  });
+
   describe('when an ordering follows a "has element X at position Y" rule', () => {
     let elementAAtPosition1Rule: Rule;
 

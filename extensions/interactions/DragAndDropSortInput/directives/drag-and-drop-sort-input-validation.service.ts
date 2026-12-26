@@ -121,7 +121,10 @@ export class DragAndDropSortInputValidationService {
           }
         }
       }
-      return noOfMismatches === 1;
+      // The backend also rejects an ordering that is identical to the earlier
+      // rule (0 mismatches) when the exploration is published, so flag it here
+      // too (#17555).
+      return noOfMismatches <= 1;
     };
 
     for (var i = 0; i < answerGroups.length; i++) {
